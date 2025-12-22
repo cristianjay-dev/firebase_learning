@@ -58,7 +58,7 @@ class _LoginPageState extends State<LoginPage> {
                             style: TextStyle(
                               color: ColorPalletes.white,
                               fontSize: 30,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -77,7 +77,6 @@ class _LoginPageState extends State<LoginPage> {
                     right: 0,
                     bottom: 0,
                     child: Container(
-                      
                       padding: const EdgeInsets.all(26.0),
                       decoration: BoxDecoration(
                         color: ColorPalletes.white,
@@ -95,16 +94,16 @@ class _LoginPageState extends State<LoginPage> {
                       ),
 
                       child: SingleChildScrollView(
-                        physics: const NeverScrollableScrollPhysics(),
+                        physics: const BouncingScrollPhysics(),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
-                              'Welcome Back',
+                              'Welcome',
                               style: TextStyle(
+                                fontSize: 20.0,
                                 color: ColorPalletes.textDark,
-                                fontSize: 24.0,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                             Text(
@@ -119,15 +118,15 @@ class _LoginPageState extends State<LoginPage> {
 
                             TextFormField(
                               controller: _emailController,
-                              decoration: _inputDecoration('Email'),
+                              decoration: InputDecoration(hintText: 'Email'),
                             ),
 
-                            const SizedBox(height: 8.0),
+                            const SizedBox(height: 12.0),
 
                             TextFormField(
                               controller: _passwordController,
                               obscureText: !_isPasswordVisible,
-                              decoration: _inputDecoration('Password').copyWith(
+                              decoration: InputDecoration(hintText: 'Password').copyWith(
                                 suffixIcon: IconButton(
                                   icon: Icon(
                                     _isPasswordVisible
@@ -195,7 +194,7 @@ class _LoginPageState extends State<LoginPage> {
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 16.0,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: FontWeight.w500,
                                 ),
                               ),
                             ),
@@ -231,7 +230,7 @@ class _LoginPageState extends State<LoginPage> {
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 16),
+                            const SizedBox(height: 30),
 
                             SizedBox(
                               width: double.infinity,
@@ -251,7 +250,7 @@ class _LoginPageState extends State<LoginPage> {
                                   'Sign in with Google',
                                   style: TextStyle(
                                     color: ColorPalletes.textDark,
-                                    fontSize: 16.0,
+                                    fontWeight: FontWeight.w500,
                                   ),
                                 ),
                                 style: OutlinedButton.styleFrom(
@@ -293,13 +292,14 @@ class _LoginPageState extends State<LoginPage> {
                                       'Sign Up',
                                       style: TextStyle(
                                         color: ColorPalletes.primaryColor,
-                                        fontWeight: FontWeight.w600,
+                                        fontWeight: FontWeight.w500,
                                       ),
                                     ),
                                   ),
                                 ],
                               ),
                             ),
+                            SizedBox(height: 100.0),
                           ],
                         ),
                       ),
@@ -315,14 +315,3 @@ class _LoginPageState extends State<LoginPage> {
   }
 }
 
-InputDecoration _inputDecoration(String label) {
-  return InputDecoration(
-    hint: Text(label),
-    contentPadding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-    fillColor: ColorPalletes.white,
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12.0),
-      borderSide: BorderSide(color: ColorPalletes.textField),
-    ),
-  );
-}
